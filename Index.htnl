@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shipping People</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 320px;
+    }
+    select, button {
+      margin: 8px 0;
+      padding: 10px;
+      width: 100%;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background: #4CAF50;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>💖 Ship Two People 💖</h2>
+    <select id="person1"></select>
+    <select id="person2"></select>
+    <button onclick="ship()">Ship!</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const names = [
+      "Urvi", "Avni", "Akshita", "Vincy", "Tiara",
+      "Aarav", "Chaitnya", "Bhavik", "Raghav"
+    ];
+
+    const person1 = document.getElementById("person1");
+    const person2 = document.getElementById("person2");
+
+    // Populate dropdowns
+    function populateSelects() {
+      names.forEach(name => {
+        let option1 = document.createElement("option");
+        option1.value = name;
+        option1.text = name;
+        person1.appendChild(option1);
+
+        let option2 = document.createElement("option");
+        option2.value = name;
+        option2.text = name;
+        person2.appendChild(option2);
+      });
+    }
+
+    populateSelects();
+
+    function ship() {
+      const p1 = person1.value;
+      const p2 = person2.value;
+      if (p1 === p2) {
+        document.getElementById("result").innerText =
+          "⚠️ Pick two different people!";
+      } else {
+        document.getElementById("result").innerText =
+          p1 + " ❤️ " + p2;
+      }
+    }
+  </script>
+</body>
+</html>
